@@ -1,7 +1,5 @@
-# Catálogo de items de O-Parts (BORRADOR generado desde dataItems.js)
-# Separador de campos: ";"  |  Codificación: UTF-8  |  Las líneas que empiezan con # se ignoran
-# Formato de cada línea: CATEGORIA;id;campos propios de la categoría (ver columnas de cada sección)
-# El id es único en TODO el catálogo: no se repite ni siquiera entre categorías distintas
+# Formato de cada línea: CATEGORIA;id;campos propios de la categoría
+# El id es único en TODO el catálogo
 
 # CYBERPUNK
 # columnas: nombre;descripcion;efecto;rareza;precio
@@ -57,7 +55,7 @@ CYBERPUNK;49;BioHormonal;Perfume;Durante 1TL +6 seducir;C;700
 CYBERPUNK;50;Bomba de humo;;Permite el sigilo en un radio de 5M.;D;2000
 CYBERPUNK;51;Bomba de luz;;Los cercanos que la vean sufren una penalización en movimientos de -1D10 (cada uno ra el suyo) por 1D3 tc.;D;4500
 CYBERPUNK;52;Chadran Jungle Reaper;Ametralladora Pesada (30 balas);Daño 38+2D10 / 3 ros TC (dificultad 25 x ro) / -3 Arma Distancia /Ráfaga 1D20;S;23000
-CYBERPUNK;53;Collar de detención;Genera Descargas;;;9000
+CYBERPUNK;53;Collar de detención;Genera Descargas;Inmovilza Oponente;E;9000
 CYBERPUNK;54;Combat Magnun;Pistola Media (6 balas);;;11000
 CYBERPUNK;55;Cyber Arco;;;;13000
 CYBERPUNK;56;Cinturon AntiG;;(+2 DES) x 1D8+1 TC. Para volver usarse debe tener contacto con el sol 1TL.;B;13000
@@ -185,9 +183,8 @@ STEAMPUNK;172;Automail (miembro al azar);;Fue de 1 a 5D, Res de 30 a 70pt;;10000
 STEAMPUNK;173;Cacharro;;Piezas revendibles x 1D10 $50;;
 
 # ARMA (armas básicas)
-# columnas: nombre;tipo;dificultad;dano (texto: "8" o "25 + 2D6");durabilidad;penalizacion;precio
+# columnas: nombre;tipo;dificultad;dano;durabilidad;penalizacion;precio
 ARMA;174;Daga Toledo;T1;5;9;60;-3;500
-# REVISAR (dificultad no numérica ("Dificultad: infinto")): ARMA;probando agregar Imte;T2;Dificultad: infinto;Daño: +9;HP: 60;-3;500
 ARMA;175;Daga Adiosrubia;T1;8;7;65;-1;300
 ARMA;176;Daga Sastaguino;T1;7;8;65;-2;900
 ARMA;177;Cuchillo Manchego;T1;6;9;70;-1;900

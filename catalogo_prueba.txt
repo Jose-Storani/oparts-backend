@@ -1,0 +1,6 @@
+# archivo de prueba con errores a propósito
+BASICO;1;Raciones;;70
+BASICO;1;Botiquines;;12
+BASICO;2;Mochila;;abc
+CYBERPUNK;3;Casco;;Protege;B
+BASICO;4;Hierba azul;;70

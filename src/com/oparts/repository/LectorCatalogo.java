@@ -16,9 +16,6 @@ public class LectorCatalogo {
     for (int i = 0; i < textos.size(); i++) {
       String texto = textos.get(i);
 
-      if (i == 0 && texto.startsWith("\uFEFF")) {
-        texto = texto.substring(1); // algunos editores de Windows agregan esta marca invisible
-      }
       if (texto.isBlank() || texto.startsWith("#")) {
         continue;
       }
