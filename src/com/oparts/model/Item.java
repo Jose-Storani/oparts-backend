@@ -42,7 +42,7 @@ public abstract class Item implements ElementoCatalogo {
     return precioMin == precioMax;
   }
 
-  public int randomPrecio(Random random) {
+  public int sortearPrecio(Random random) {
     return precioMin + random.nextInt(precioMax - precioMin + 1);
   }
 

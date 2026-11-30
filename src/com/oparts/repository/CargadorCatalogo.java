@@ -18,7 +18,7 @@ public class CargadorCatalogo {
       try {
         ElementoCatalogo elemento = conversor.convertir(linea);
 
-        Integer lineaAnterior = lineaPorId.get(elemento.getId()); 
+        Integer lineaAnterior = lineaPorId.get(elemento.getId());
         if (lineaAnterior != null) {
           throw new IllegalArgumentException(
               "El id " + elemento.getId() + " ya se usó en la línea " + lineaAnterior);

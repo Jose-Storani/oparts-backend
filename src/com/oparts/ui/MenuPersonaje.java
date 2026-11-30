@@ -7,11 +7,11 @@ import java.util.List;
 import java.util.Scanner;
 
 
-public class MenuConsola {
+public class MenuPersonaje {
   private final PersonajeService servicio;
   private final Scanner scanner = new Scanner(System.in);
 
-  public MenuConsola(PersonajeService servicio){
+  public MenuPersonaje(PersonajeService servicio){
     this.servicio = servicio;
   }
 
