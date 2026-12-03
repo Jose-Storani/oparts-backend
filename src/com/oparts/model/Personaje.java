@@ -2,11 +2,11 @@ package com.oparts.model;
 
 public class Personaje {
   // a futuro: indicar a que usuario pertenece el personaje
-  private int id; // 0 significa todavia no guardado
+  private int id; // 0 significa "todavia no guardado"
   private String nombre;
   private int edad;
-  private String clase; // a futuro sera una clase propia (nombre, descripcion, forma de ganar espiritu, atributos iniciales); un personaje podra cambiar de clase e incluso tener dos
-  private final Estadisticas estadisticas = new Estadisticas(); // siempre las mismas 6 estadisticas. Existen subestadisticas derivadas, pero eso es mas adelante.
+  private String clase; // a futuro sera una clase propia (nombre, descripcion, forma de ganar espiritu, atributos iniciales)
+  private final Estadisticas estadisticas = new Estadisticas(); // siempre las mismas 6 estadisticas; sus valores suben con la experiencia
 
   public Personaje(String nombre, int edad, String clase) {
     this.nombre = validarNombre(nombre);
@@ -14,11 +14,12 @@ public class Personaje {
     this.clase = validarClase(clase);
   }
 
+  
   public static String validarNombre(String nombre) {
-    return Validaciones.textoConLetras(nombre,
+    String limpio = Validaciones.textoConLetras(nombre,
         "El nombre no puede estar vacio", "El nombre tiene que contener letras");
+    return sinSeparador(limpio, "El nombre");
   }
-
 
   public static int validarEdad(int edad) {
     if (edad < 1) {
@@ -27,10 +28,18 @@ public class Personaje {
     return edad;
   }
 
-  //por ahora hasta que haga el listado de clases con sus respectivos detalle y atributos
   public static String validarClase(String clase) {
-    return Validaciones.textoConLetras(clase,
+    String limpio = Validaciones.textoConLetras(clase,
         "La clase no puede estar vacia", "La clase tiene que contener letras");
+    return sinSeparador(limpio, "La clase");
+  }
+
+  // El ";" separa los campos en personajes.txt: si se colara en un texto, romperia el archivo
+  private static String sinSeparador(String texto, String campo) {
+    if (texto.contains(";")) {
+      throw new IllegalArgumentException(campo + " no puede contener el simbolo ;");
+    }
+    return texto;
   }
 
   // --GETTERS ---
@@ -54,6 +63,14 @@ public class Personaje {
     this.id = id;
   }
 
+  public void setNombre(String nombre) {
+    this.nombre = validarNombre(nombre);
+  }
+
+  public void setEdad(int edad) {
+    this.edad = validarEdad(edad);
+  }
+
   public void setClase(String clase) {
     this.clase = validarClase(clase);
   }
@@ -62,13 +79,19 @@ public class Personaje {
     estadisticas.set(e, valor);
   }
 
-
+  // Devuelve un personaje igual pero independiente. Sirve para probar un cambio
+  // en la copia y guardarlo recien cuando se sabe que es valido.
+  public Personaje copia() {
+    Personaje otro = new Personaje(nombre, edad, clase);
+    otro.id = id;
+    for (Estadistica e : Estadistica.values()) {
+      otro.setEstadistica(e, getEstadistica(e));
+    }
+    return otro;
+  }
 
   @Override
   public String toString() {
     return nombre + " (" + clase + ", " + edad + " anios)";
   }
-
-
-
 }

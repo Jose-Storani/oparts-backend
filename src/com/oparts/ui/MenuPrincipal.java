@@ -2,9 +2,9 @@ package com.oparts.ui;
 
 import java.util.Scanner;
 
-
+// Primer menu del programa: deriva a personajes o al catalogo y vuelve cuando terminan
 public class MenuPrincipal {
-  private final MenuPersonaje menuPersonaje;
+  private final MenuPersonaje menuPersonaje; // null si no se pudo leer personajes.txt
   private final MenuCatalogo menuCatalogo; // null si no se pudo cargar el catalogo
   private final Scanner scanner;
 
@@ -23,7 +23,7 @@ public class MenuPrincipal {
 
       switch (opcion) {
         case "1":
-          menuPersonaje.iniciar();
+          abrirPersonajes();
           break;
         case "2":
           abrirCatalogo();
@@ -46,9 +46,17 @@ public class MenuPrincipal {
     System.out.print("Elegi una opcion: ");
   }
 
+  private void abrirPersonajes() {
+    if (menuPersonaje == null) {
+      System.out.println("Los personajes no estan disponibles: no se pudo leer personajes.txt al iniciar.");
+      return;
+    }
+    menuPersonaje.iniciar();
+  }
+
   private void abrirCatalogo() {
     if (menuCatalogo == null) {
-      System.out.println("El catalogo no esta disponible: no se pudo leer catalogo.txt al iniciar");
+      System.out.println("El catalogo no esta disponible: no se pudo leer catalogo.txt al iniciar.");
       return;
     }
     menuCatalogo.iniciar();

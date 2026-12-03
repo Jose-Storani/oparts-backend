@@ -11,12 +11,12 @@ public class ConversorCatalogo {
 
     int esperados = camposEsperados(categoria);
     if (c.length != esperados) {
-      throw new IllegalArgumentException("Para " + categoria + " se esperaban " + esperados + " campos y hay " + c.length);
+      throw new IllegalArgumentException("Para " + categoria + " se esperaban " + esperados
+          + " campos y hay " + c.length);
     }
 
     int id = entero(c[1], "id");
 
-    //crea el objeto segun categoria
     switch (categoria) {
       case CYBERPUNK:
         return new CyberPunk(id, c[2], c[3], c[4], rarezaOpcional(c[5]), entero(c[6], "precio"));
@@ -58,7 +58,7 @@ public class ConversorCatalogo {
     }
   }
 
-  private static int entero(String texto, String campo) {
+  static int entero(String texto, String campo) {
     if (texto.isBlank()) {
       throw new IllegalArgumentException("El campo " + campo + " esta vacio");
     }

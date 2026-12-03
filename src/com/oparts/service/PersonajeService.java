@@ -28,9 +28,22 @@ public class PersonajeService {
     return p;
   }
 
-  public Personaje asignarEstadistica(int id, Estadistica estadistica, int valor){
-      Personaje p = obtenerPersonaje(id);
-      p.setEstadistica(estadistica, valor);
-      return p;
+  // Se prueba el cambio en una copia: si el valor no es valido falla y no guarda nada
+  public Personaje asignarEstadistica(int id, Estadistica estadistica, int valor) {
+    Personaje copia = obtenerPersonaje(id).copia();
+    copia.setEstadistica(estadistica, valor);
+    return repositorio.reemplazar(copia);
+  }
+
+  public Personaje modificarPersonaje(int id, String nombre, int edad, String clase) {
+    Personaje copia = obtenerPersonaje(id).copia();
+    copia.setNombre(nombre);
+    copia.setEdad(edad);
+    copia.setClase(clase);
+    return repositorio.reemplazar(copia);
+  }
+
+  public void eliminarPersonaje(int id) {
+    repositorio.eliminar(id);
   }
 }
