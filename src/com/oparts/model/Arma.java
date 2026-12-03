@@ -11,7 +11,7 @@ public class Arma extends Item {
       int durabilidad, int penalizacion, int precio) {
     super(id, nombre, precio);
     if (tipo == null) {
-      throw new IllegalArgumentException("El tipo de arma no puede estar vacío");
+      throw new IllegalArgumentException("El tipo de arma no puede estar vacio");
     }
     if (dificultad < 0) {
       throw new IllegalArgumentException("La dificultad no puede ser negativa");
@@ -20,11 +20,11 @@ public class Arma extends Item {
       throw new IllegalArgumentException("La durabilidad debe ser mayor a 0");
     }
     if (penalizacion >= 0) {
-      throw new IllegalArgumentException("La penalización debe ser un número negativo");
+      throw new IllegalArgumentException("La penalizacion debe ser un numero negativo");
     }
     this.tipo = tipo;
     this.dificultad = dificultad;
-    this.dano = Validaciones.textoNoVacio(dano, "El daño no puede estar vacío");
+    this.dano = Validaciones.textoNoVacio(dano, "El dano no puede estar vacio");
     this.durabilidad = durabilidad;
     this.penalizacion = penalizacion;
   }

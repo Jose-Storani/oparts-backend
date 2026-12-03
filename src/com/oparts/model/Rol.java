@@ -1,6 +1,6 @@
 package com.oparts.model;
 
-// Quién está usando el programa. El jugador solo consulta; el admin además modifica el catálogo.
+// Quien esta usando el programa. El jugador solo consulta; el admin ademas modifica el catalogo.
 public enum Rol {
   JUGADOR, ADMIN
 }

@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class MenuPrincipal {
   private final MenuPersonaje menuPersonaje;
-  private final MenuCatalogo menuCatalogo; // null si no se pudo cargar el catálogo
+  private final MenuCatalogo menuCatalogo; // null si no se pudo cargar el catalogo
   private final Scanner scanner;
 
   public MenuPrincipal(MenuPersonaje menuPersonaje, MenuCatalogo menuCatalogo, Scanner scanner) {
@@ -33,7 +33,7 @@ public class MenuPrincipal {
           System.out.println("Cerrando O-Parts...");
           break;
         default:
-          System.out.println("Opción inválida");
+          System.out.println("Opcion invalida");
       }
     }
   }
@@ -41,14 +41,14 @@ public class MenuPrincipal {
   private void mostrarMenu() {
     System.out.println("\n=== O-PARTS ===");
     System.out.println("1. Personajes");
-    System.out.println("2. Catálogo de items");
+    System.out.println("2. Catalogo de items");
     System.out.println("0. Salir");
-    System.out.print("Elegí una opción: ");
+    System.out.print("Elegi una opcion: ");
   }
 
   private void abrirCatalogo() {
     if (menuCatalogo == null) {
-      System.out.println("El catálogo no está disponible: no se pudo leer catalogo.txt al iniciar");
+      System.out.println("El catalogo no esta disponible: no se pudo leer catalogo.txt al iniciar");
       return;
     }
     menuCatalogo.iniciar();

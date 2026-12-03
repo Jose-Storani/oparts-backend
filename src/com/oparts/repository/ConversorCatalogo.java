@@ -39,7 +39,7 @@ public class ConversorCatalogo {
       case KUNDUM_ITEM:
         return new KundumItem(id, c[2], c[3], c[4]);
       default:
-        throw new IllegalArgumentException("Categoría sin conversor: " + categoria);
+        throw new IllegalArgumentException("Categoria sin conversor: " + categoria);
     }
   }
 
@@ -54,19 +54,19 @@ public class ConversorCatalogo {
       case VEHICULO: return 5;
       case KUNDUM: return 4;
       case KUNDUM_ITEM: return 5;
-      default: throw new IllegalArgumentException("Categoría sin definir: " + categoria);
+      default: throw new IllegalArgumentException("Categoria sin definir: " + categoria);
     }
   }
 
   private static int entero(String texto, String campo) {
     if (texto.isBlank()) {
-      throw new IllegalArgumentException("El campo " + campo + " está vacío");
+      throw new IllegalArgumentException("El campo " + campo + " esta vacio");
     }
     try {
       return Integer.parseInt(texto.trim());
     } catch (NumberFormatException e) {
       throw new IllegalArgumentException(
-          "El campo " + campo + " debe ser un número entero (dice \"" + texto.trim() + "\")");
+          "El campo " + campo + " debe ser un numero entero (dice \"" + texto.trim() + "\")");
     }
   }
 

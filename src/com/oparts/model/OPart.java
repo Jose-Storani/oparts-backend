@@ -1,7 +1,7 @@
 package com.oparts.model;
 
 public class OPart extends ItemConRareza {
-  //admin los carga más adelante:
+  //admin los carga mas adelante:
   private Integer afinidad;
   private Integer costoMP;
   private Rareza rango; //la rareza y rango comparten enums

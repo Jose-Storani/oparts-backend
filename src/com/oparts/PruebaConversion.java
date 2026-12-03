@@ -14,7 +14,7 @@ public class PruebaConversion {
     ConversorCatalogo conversor = new ConversorCatalogo();
     List<LineaCatalogo> lineas = lector.leer(Path.of("catalogo.txt"));
 
-    System.out.println("=== PRIMERA LÍNEA DE CADA CATEGORÍA ===");
+    System.out.println("=== PRIMERA LINEA DE CADA CATEGORIA ===");
     String anterior = "";
     for (LineaCatalogo l : lineas) {
       String categoria = l.getCampos()[0];
@@ -25,7 +25,7 @@ public class PruebaConversion {
       }
     }
 
-    System.out.println("\n=== LÍNEAS MALAS A PROPÓSITO ===");
+    System.out.println("\n=== LINEAS MALAS A PROPOSITO ===");
     String[] malas = {
       "CYBERPUNK;900;Casco;;Protege;B",
       "CYBERPUNK;900;Casco;;Protege;B;mucho",

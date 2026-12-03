@@ -46,7 +46,7 @@ public class CatalogoService {
   public ElementoCatalogo obtenerItem(int id) {
     ElementoCatalogo item = repositorio.buscarPorId(id); // el repositorio devuelve null si no existe
     if (item == null) {
-      throw new IllegalArgumentException("No se encontró un item con el id " + id);
+      throw new IllegalArgumentException("No se encontro un item con el id " + id);
     }
     return item; 
   }

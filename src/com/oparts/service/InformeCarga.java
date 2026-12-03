@@ -21,7 +21,7 @@ public class InformeCarga {
         + " | Rechazados: " + resultado.getRechazos().size());
 
     lineas.add("");
-    lineas.add("Por categoría:");
+    lineas.add("Por categoria:");
     Map<Categoria, Integer> cuentas = catalogo.contarPorCategoria();
       for (Categoria c : Categoria.values()) {
       lineas.add("  " + c + ": " + cuentas.get(c));
@@ -36,7 +36,7 @@ public class InformeCarga {
       lineas.add("");
       lineas.add("Items que NO se pudieron cargar:");
       for (Rechazo r : resultado.getRechazos()) {
-        lineas.add("  Línea " + r.getNumeroLinea() + ": " + r.getMotivo());
+        lineas.add("  Linea " + r.getNumeroLinea() + ": " + r.getMotivo());
         lineas.add("     " + recortar(r.getTexto(), 70));
       }
     }

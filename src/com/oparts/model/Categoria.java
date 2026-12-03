@@ -5,12 +5,12 @@ public enum Categoria {
 
   public static Categoria desdeTexto(String texto) {
     if (texto == null || texto.isBlank()) {
-      throw new IllegalArgumentException("La categoría no puede estar vacía");
+      throw new IllegalArgumentException("La categoria no puede estar vacia");
     }
     try {
       return Categoria.valueOf(texto.trim().toUpperCase());
     } catch (IllegalArgumentException e) {
-      throw new IllegalArgumentException("Categoría inválida: \"" + texto.trim() + "\"");
+      throw new IllegalArgumentException("Categoria invalida: \"" + texto.trim() + "\"");
     }
   }
 }

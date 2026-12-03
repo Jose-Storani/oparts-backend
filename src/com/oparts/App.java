@@ -54,7 +54,7 @@ public class App {
 
       return new MenuCatalogo(servicio, acceso, informe, resultado.getRechazos().size(), scanner);
     } catch (IOException e) {
-      System.out.println("No se pudo leer el catálogo \"" + archivo + "\"");
+      System.out.println("No se pudo leer el catalogo \"" + archivo + "\"");
       return null;
     }
   }

@@ -9,9 +9,9 @@ public class KundumItem implements ElementoCatalogo {
   public KundumItem(int id, String nombre, String descripcion, String efecto) {
     Validaciones.exigirId(id);
     this.id = id;
-    this.nombre = Validaciones.textoNoVacio(nombre, "El nombre no puede estar vacío");
+    this.nombre = Validaciones.textoNoVacio(nombre, "El nombre no puede estar vacio");
     this.descripcion = Validaciones.textoOpcional(descripcion);
-    this.efecto = Validaciones.textoNoVacio(efecto, "El efecto no puede estar vacío");
+    this.efecto = Validaciones.textoNoVacio(efecto, "El efecto no puede estar vacio");
   }
 
   @Override

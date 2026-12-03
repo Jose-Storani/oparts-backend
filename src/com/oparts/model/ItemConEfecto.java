@@ -13,7 +13,7 @@ public abstract class ItemConEfecto extends ItemConDescripcion {
   // Categorias que requieran si o si Efecto, llaman a esto en su constructor
   protected void exigirEfecto() {
     if (efecto.isEmpty()) {
-      throw new IllegalArgumentException("El efecto no puede estar vacío");
+      throw new IllegalArgumentException("El efecto no puede estar vacio");
     }
   }
 }

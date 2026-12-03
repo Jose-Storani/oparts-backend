@@ -19,25 +19,25 @@ public class EsquemaCatalogo {
     switch (categoria) {
       case CYBERPUNK:
       case STEAMPUNK:
-        return new String[] {"nombre", "descripción", "efecto", "rareza", "precio"};
+        return new String[] {"nombre", "descripcion", "efecto", "rareza", "precio"};
       case OPART:
-        return new String[] {"nombre", "descripción", "efecto", "rareza", "precio",
+        return new String[] {"nombre", "descripcion", "efecto", "rareza", "precio",
             "afinidad", "costo MP", "rango"};
       case ARMA:
-        return new String[] {"nombre", "tipo", "dificultad", "daño", "durabilidad",
-            "penalización", "precio"};
+        return new String[] {"nombre", "tipo", "dificultad", "dano", "durabilidad",
+            "penalizacion", "precio"};
       case MAGICO:
-        return new String[] {"nombre", "descripción", "efecto", "precio"};
+        return new String[] {"nombre", "descripcion", "efecto", "precio"};
       case BASICO:
-        return new String[] {"nombre", "descripción", "precio"};
+        return new String[] {"nombre", "descripcion", "precio"};
       case VEHICULO:
-        return new String[] {"nombre", "precio mínimo", "precio máximo"};
+        return new String[] {"nombre", "precio minimo", "precio maximo"};
       case KUNDUM:
         return new String[] {"tipo", "precio"};
       case KUNDUM_ITEM:
-        return new String[] {"nombre", "descripción", "efecto"};
+        return new String[] {"nombre", "descripcion", "efecto"};
       default:
-        throw new IllegalArgumentException("Categoría sin esquema: " + categoria);
+        throw new IllegalArgumentException("Categoria sin esquema: " + categoria);
     }
   }
 
@@ -87,12 +87,12 @@ public class EsquemaCatalogo {
         return new String[] {k.getNombre(), texto(k.getDescripcion()), texto(k.getEfecto())};
       }
       default:
-        throw new IllegalArgumentException("Categoría sin esquema: " + e.getCategoria());
+        throw new IllegalArgumentException("Categoria sin esquema: " + e.getCategoria());
     }
   }
 
-  // Arma la línea completa del archivo: CATEGORIA;id;valor1;valor2;...
-  // Rechaza valores que romperían el formato (un ";" o un salto de línea).
+  // Arma la linea completa del archivo: CATEGORIA;id;valor1;valor2;...
+  // Rechaza valores que romperian el formato (un ";" o un salto de linea).
   public static String armarLinea(Categoria categoria, int id, String[] valores) {
     String[] columnas = columnas(categoria);
     if (valores.length != columnas.length) {
@@ -104,7 +104,7 @@ public class EsquemaCatalogo {
       String valor = valores[i] == null ? "" : valores[i].trim();
       if (valor.contains(";") || valor.contains("\n") || valor.contains("\r")) {
         throw new IllegalArgumentException(
-            "El campo " + columnas[i] + " no puede contener ';' ni saltos de línea");
+            "El campo " + columnas[i] + " no puede contener ';' ni saltos de linea");
       }
       linea.append(';').append(valor);
     }

@@ -13,17 +13,17 @@ public abstract class Item implements ElementoCatalogo {
     this(id, nombre, precio, precio);
   }
 
-  // Item con precio dentro de un rango (ej: vehículos)
+  // Item con precio dentro de un rango (ej: vehiculos)
   protected Item(int id, String nombre, int precioMin, int precioMax) {
     Validaciones.exigirId(id);
     if (precioMin < 0) {
       throw new IllegalArgumentException("El precio no puede ser negativo");
     }
     if (precioMax < precioMin) {
-      throw new IllegalArgumentException("El precio máximo no puede ser menor al mínimo");
+      throw new IllegalArgumentException("El precio maximo no puede ser menor al minimo");
     }
     this.id = id;
-    this.nombre = Validaciones.textoNoVacio(nombre, "El nombre no puede estar vacío");
+    this.nombre = Validaciones.textoNoVacio(nombre, "El nombre no puede estar vacio");
     this.precioMin = precioMin;
     this.precioMax = precioMax;
   }

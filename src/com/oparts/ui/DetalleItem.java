@@ -16,12 +16,12 @@ public class DetalleItem {
   public String armar(ElementoCatalogo e) {
     StringBuilder texto = new StringBuilder();
     linea(texto, "ID", String.valueOf(e.getId()));
-    linea(texto, "Categoría", e.getCategoria().name());
+    linea(texto, "Categoria", e.getCategoria().name());
     linea(texto, "Nombre", e.getNombre());
 
   
     if (e instanceof ItemConDescripcion d) {
-      linea(texto, "Descripción", valor(d.getDescripcion()));
+      linea(texto, "Descripcion", valor(d.getDescripcion()));
     }
     if (e instanceof ItemConEfecto x) {
       linea(texto, "Efecto", valor(x.getEfecto()));
@@ -37,15 +37,15 @@ public class DetalleItem {
     if (e instanceof Arma a) {
       linea(texto, "Tipo", a.getTipo().name());
       linea(texto, "Dificultad", String.valueOf(a.getDificultad()));
-      linea(texto, "Daño", a.getDano());
+      linea(texto, "Dano", a.getDano());
       linea(texto, "Durabilidad", String.valueOf(a.getDurabilidad()));
-      linea(texto, "Penalización", String.valueOf(a.getPenalizacion()));
+      linea(texto, "Penalizacion", String.valueOf(a.getPenalizacion()));
     }
     if (e instanceof Kundum k) {
       linea(texto, "Tipo de Kundum", k.getTipo().getEtiqueta());
     }
     if (e instanceof KundumItem ki) { // los "Solo Kundum" no tienen precio ni rareza
-      linea(texto, "Descripción", valor(ki.getDescripcion()));
+      linea(texto, "Descripcion", valor(ki.getDescripcion()));
       linea(texto, "Efecto", valor(ki.getEfecto()));
       linea(texto, "Precio", "no se vende (solo sale de un Kundum)");
     }

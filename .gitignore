@@ -4,3 +4,4 @@ bin/
 catalogo_prueba.txt
 catalogo.txt.bak
 ERD_O-Parts.png
+sacar_tildes.py

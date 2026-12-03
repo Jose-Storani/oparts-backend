@@ -15,10 +15,10 @@ import java.util.List;
 public class PruebaCatalogo {
   public static void main(String[] args) throws IOException {
     Path ruta = Path.of("catalogo.txt");
-    // 1. Cargar el archivo (lo que ya teníamos)
+    // 1. Cargar el archivo (lo que ya teniamos)
     ResultadoCarga resultado = new CargadorCatalogo().cargar(ruta);
 
-    // 2. Armar el repositorio con los items que sí se pudieron cargar
+    // 2. Armar el repositorio con los items que si se pudieron cargar
     CatalogoRepository catalogo = new CatalogoRepository(resultado.getCargados(),new ArchivoCatalogo(ruta));
 
     // 3. Reporte de la carga
@@ -37,10 +37,10 @@ public class PruebaCatalogo {
     System.out.println("\n=== BUSCAR \"kundum\" ===");
     mostrarLista(catalogo.buscarPorNombre("kundum"));
 
-    System.out.println("\n=== BUSCAR \"KUNDUM\" (mayúsculas) ===");
+    System.out.println("\n=== BUSCAR \"KUNDUM\" (mayusculas) ===");
     System.out.println("Resultados: " + catalogo.buscarPorNombre("KUNDUM").size());
 
-    System.out.println("\n=== BUSCAR \"\" (vacío) ===");
+    System.out.println("\n=== BUSCAR \"\" (vacio) ===");
     System.out.println("Resultados: " + catalogo.buscarPorNombre("  ").size());
 
     System.out.println("\n=== DETALLE POR ID ===");
@@ -55,7 +55,7 @@ public class PruebaCatalogo {
     }
   }
 
-  // Hace lo mismo que hará la UI: llamar al servicio y atrapar el error para mostrar el mensaje
+  // Hace lo mismo que hara la UI: llamar al servicio y atrapar el error para mostrar el mensaje
   private static void mostrarDetalle(CatalogoService servicio, int id) {
     try {
       System.out.println("Encontrado: " + servicio.obtenerItem(id));

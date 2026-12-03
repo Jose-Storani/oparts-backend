@@ -22,7 +22,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.List;
 
-// Prueba el modo admin sobre una COPIA del catálogo (catalogo_prueba_admin.txt).
+// Prueba el modo admin sobre una COPIA del catalogo (catalogo_prueba_admin.txt).
 // El catalogo.txt real no se toca. Al final borra la copia.
 public class PruebaAdmin {
   private static int fallos = 0;
@@ -49,7 +49,7 @@ public class PruebaAdmin {
     CatalogoService servicio = new CatalogoService(repo);
     int inicial = servicio.cantidad();
     int comentariosInicial = contarComentarios(copia);
-    int rechazadosInicial = carga.getRechazos().size(); // las líneas con errores que ya trae el archivo
+    int rechazadosInicial = carga.getRechazos().size(); // las lineas con errores que ya trae el archivo
 
     System.out.println("1. Ida y vuelta de TODOS los items (objeto -> texto -> objeto)");
     int desiguales = 0;
@@ -62,9 +62,9 @@ public class PruebaAdmin {
         desiguales++;
       }
     }
-    comprobar(desiguales == 0, "los " + inicial + " items vuelven idénticos (diferentes: " + desiguales + ")");
+    comprobar(desiguales == 0, "los " + inicial + " items vuelven identicos (diferentes: " + desiguales + ")");
 
-    System.out.println("2. Agregar un item de cada categoría (como admin)");
+    System.out.println("2. Agregar un item de cada categoria (como admin)");
     String[][] nuevos = {
         {"Test Cyber", "desc", "efecto", "B", "1000"},
         {"Test Steam", "", "efecto", "", "500"},
@@ -95,7 +95,7 @@ public class PruebaAdmin {
     ResultadoCarga recarga = new CargadorCatalogo().cargar(copia);
     comprobar(recarga.getCargados().size() == inicial + 9, "recargando el archivo hay " + recarga.getCargados().size());
     comprobar(recarga.getRechazos().size() == rechazadosInicial,
-        "siguen las " + rechazadosInicial + " líneas rechazadas (hay " + recarga.getRechazos().size() + ")");
+        "siguen las " + rechazadosInicial + " lineas rechazadas (hay " + recarga.getRechazos().size() + ")");
     comprobar(contarComentarios(copia) == comentariosInicial, "los comentarios del archivo siguen intactos");
     String contenido = Files.readString(copia, StandardCharsets.UTF_8);
     boolean todasPresentes = true;
@@ -104,43 +104,43 @@ public class PruebaAdmin {
         todasPresentes = false;
       }
     }
-    comprobar(todasPresentes, "el texto de cada línea rechazada sigue en el archivo, sin tocar");
+    comprobar(todasPresentes, "el texto de cada linea rechazada sigue en el archivo, sin tocar");
 
-    System.out.println("3. Datos inválidos NO tocan el archivo");
+    System.out.println("3. Datos invalidos NO tocan el archivo");
     String antes = Files.readString(copia, StandardCharsets.UTF_8);
     comprobar(falla(() -> servicio.agregar(Rol.ADMIN, Categoria.ARMA, new String[] {"Mala", "T1", "5", "1d6", "0", "-2", "300"})), "arma con durabilidad 0 es rechazada");
     comprobar(falla(() -> servicio.agregar(Rol.ADMIN, Categoria.BASICO, new String[] {"Con;punto", "d", "5"})), "un ';' en un campo es rechazado");
-    comprobar(falla(() -> servicio.agregar(Rol.ADMIN, Categoria.BASICO, new String[] {"Sin precio", "d", ""})), "precio vacío es rechazado");
+    comprobar(falla(() -> servicio.agregar(Rol.ADMIN, Categoria.BASICO, new String[] {"Sin precio", "d", ""})), "precio vacio es rechazado");
     comprobar(falla(() -> servicio.agregar(Rol.ADMIN, Categoria.ARMA, new String[] {"Pocos", "T1"})), "cantidad de datos incorrecta es rechazada");
-    comprobar(antes.equals(Files.readString(copia, StandardCharsets.UTF_8)), "el archivo quedó idéntico");
-    comprobar(servicio.cantidad() == inicial + 9, "la memoria quedó igual");
+    comprobar(antes.equals(Files.readString(copia, StandardCharsets.UTF_8)), "el archivo quedo identico");
+    comprobar(servicio.cantidad() == inicial + 9, "la memoria quedo igual");
 
     System.out.println("4. Editar");
     String[] valores = servicio.valoresActuales(Rol.ADMIN, 1);
     valores[0] = "Analizador EDITADO";
     ElementoCatalogo editado = servicio.editar(Rol.ADMIN, 1, valores);
-    comprobar(editado.getNombre().equals("Analizador EDITADO") && editado.getId() == 1, "el item 1 cambió de nombre y conserva su id");
-    comprobar(servicio.listarTodos().get(0).getId() == 1, "conserva su posición en el listado");
-    comprobar(new CargadorCatalogo().cargar(copia).getCargados().get(0).getNombre().equals("Analizador EDITADO"), "el cambio está en el archivo");
-    comprobar(falla(() -> servicio.editar(Rol.ADMIN, 1, new String[] {"", "d", "e", "B", "10"})), "editar con nombre vacío es rechazado");
+    comprobar(editado.getNombre().equals("Analizador EDITADO") && editado.getId() == 1, "el item 1 cambio de nombre y conserva su id");
+    comprobar(servicio.listarTodos().get(0).getId() == 1, "conserva su posicion en el listado");
+    comprobar(new CargadorCatalogo().cargar(copia).getCargados().get(0).getNombre().equals("Analizador EDITADO"), "el cambio esta en el archivo");
+    comprobar(falla(() -> servicio.editar(Rol.ADMIN, 1, new String[] {"", "d", "e", "B", "10"})), "editar con nombre vacio es rechazado");
     comprobar(servicio.obtenerItem(1).getNombre().equals("Analizador EDITADO"), "tras el error el item sigue como estaba");
 
     System.out.println("5. Eliminar");
     servicio.eliminar(Rol.ADMIN, primerIdNuevo);
     comprobar(servicio.cantidad() == inicial + 8, "en memoria hay " + servicio.cantidad());
     ResultadoCarga trasEliminar = new CargadorCatalogo().cargar(copia);
-    comprobar(trasEliminar.getCargados().size() == inicial + 8, "en el archivo también");
+    comprobar(trasEliminar.getCargados().size() == inicial + 8, "en el archivo tambien");
     comprobar(trasEliminar.getRechazos().size() == rechazadosInicial, "siguen las " + rechazadosInicial + " rechazadas");
     comprobar(falla(() -> servicio.eliminar(Rol.ADMIN, 99999)), "eliminar un id inexistente da error");
     int idSiguiente = repo.proximoId();
-    comprobar(idSiguiente == primerIdNuevo + 9, "el id " + primerIdNuevo + " no se reutiliza mientras haya mayores (próximo: " + idSiguiente + ")");
+    comprobar(idSiguiente == primerIdNuevo + 9, "el id " + primerIdNuevo + " no se reutiliza mientras haya mayores (proximo: " + idSiguiente + ")");
 
     System.out.println("6. Permisos");
     String antesPermisos = Files.readString(copia, StandardCharsets.UTF_8);
     comprobar(lanza(PermisoDenegadoException.class, () -> servicio.agregar(Rol.JUGADOR, Categoria.BASICO, new String[] {"X", "d", "5"})), "un jugador no puede agregar");
     comprobar(lanza(PermisoDenegadoException.class, () -> servicio.editar(Rol.JUGADOR, 1, valores)), "un jugador no puede editar");
     comprobar(lanza(PermisoDenegadoException.class, () -> servicio.eliminar(Rol.JUGADOR, 1)), "un jugador no puede eliminar");
-    comprobar(antesPermisos.equals(Files.readString(copia, StandardCharsets.UTF_8)), "el archivo no cambió");
+    comprobar(antesPermisos.equals(Files.readString(copia, StandardCharsets.UTF_8)), "el archivo no cambio");
     AccesoService acceso = new AccesoService("secreta");
     comprobar(acceso.iniciarSesionAdmin("secreta") == Rol.ADMIN, "la clave correcta da rol ADMIN");
     comprobar(lanza(PermisoDenegadoException.class, () -> acceso.iniciarSesionAdmin("otra")), "una clave incorrecta es rechazada");

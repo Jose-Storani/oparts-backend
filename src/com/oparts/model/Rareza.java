@@ -9,7 +9,7 @@ public enum Rareza {
       return Rareza.valueOf(limpio.toUpperCase());
     } catch (IllegalArgumentException e) {
       throw new IllegalArgumentException(
-          "Rareza inválida: \"" + limpio + "\". Valores válidos: E, D, C, B, A, S, SS, SSS"); //este mensaje deberia contener un for que recorrar los enums , si el dia de manana modifico algo, tambien deberia hardcodear este mensaje
+          "Rareza invalida: \"" + limpio + "\". Valores validos: E, D, C, B, A, S, SS, SSS"); //este mensaje deberia contener un for que recorrar los enums , si el dia de manana modifico algo, tambien deberia hardcodear este mensaje
     }
   }
 }

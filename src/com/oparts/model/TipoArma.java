@@ -9,7 +9,7 @@ public enum TipoArma {
       return TipoArma.valueOf(limpio.toUpperCase());
     } catch (IllegalArgumentException e) {
       throw new IllegalArgumentException(
-          "Tipo de arma inválido: \"" + limpio + "\". Valores válidos: T1, T2, T3");
+          "Tipo de arma invalido: \"" + limpio + "\". Valores validos: T1, T2, T3");
     }
   }
 }

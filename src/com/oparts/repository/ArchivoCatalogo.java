@@ -56,7 +56,7 @@ public class ArchivoCatalogo {
         //se ignora la linea invalida
       }
     }
-    throw new ErrorDeGuardado("No se encontro en el archivo la línea del item " + id);
+    throw new ErrorDeGuardado("No se encontro en el archivo la linea del item " + id);
   }
 
   private void escribir(List<String> lineas) throws IOException {

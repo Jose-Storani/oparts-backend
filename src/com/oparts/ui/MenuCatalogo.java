@@ -32,14 +32,14 @@ public class MenuCatalogo {
   }
 
   public void iniciar() {
-    System.out.println("=== CATÁLOGO O-PARTS ===");
+    System.out.println("=== CATALOGO O-PARTS ===");
     System.out.println(servicio.cantidad() + " items cargados"
-        + (rechazados > 0 ? " (" + rechazados + " líneas con errores: ver opción 5)" : ""));
+        + (rechazados > 0 ? " (" + rechazados + " lineas con errores: ver opcion 5)" : ""));
 
     boolean ejecutando = true;
     while (ejecutando) {
       mostrarMenu();
-      int opcion = leerEntero("Opción: ");
+      int opcion = leerEntero("Opcion: ");
       try {
         switch (opcion) {
           case 1 -> opcionListarPorCategoria();
@@ -49,25 +49,25 @@ public class MenuCatalogo {
           case 5 -> opcionVerReporte();
           case 6 -> opcionModoAdmin();
           case 0 -> ejecutando = false;
-          default -> System.out.println("Opción inválida");
+          default -> System.out.println("Opcion invalida");
         }
       } catch (IllegalArgumentException | PermisoDenegadoException | ErrorDeGuardado e) {
         // Las capas de abajo avisan con excepciones se convierten en un mensaje
         System.out.println("Error: " + e.getMessage());
       }
     }
-    System.out.println("Volviendo al menú principal...");
+    System.out.println("Volviendo al menu principal...");
   }
 
   private void mostrarMenu() {
-    System.out.println("\n--- MENÚ ---");
-    System.out.println("1. Listar items (por categoría o todos)");
+    System.out.println("\n--- MENU ---");
+    System.out.println("1. Listar items (por categoria o todos)");
     System.out.println("2. Buscar por nombre");
     System.out.println("3. Ver detalle de un item (por id)");
     System.out.println("4. Filtrar por rareza");
     System.out.println("5. Ver reporte de carga del archivo");
     System.out.println("6. Modo administrador (agregar / editar / eliminar)");
-    System.out.println("0. Volver al menú principal");
+    System.out.println("0. Volver al menu principal");
   }
 
   // consultas
@@ -79,12 +79,12 @@ public class MenuCatalogo {
     System.out.println(todos + ". TODOS (" + servicio.cantidad() + ")");
     System.out.println("0. Volver");
 
-    int eleccion = leerEnRango("Categoría: ", 0, todos);
+    int eleccion = leerEnRango("Categoria: ", 0, todos);
     if (eleccion == 0) {
       return;
     }
     if (eleccion < 1 || eleccion > todos) {
-      throw new IllegalArgumentException("Esa opción no existe");
+      throw new IllegalArgumentException("Esa opcion no existe");
     }
     List<ElementoCatalogo> lista = (eleccion == todos)
         ? servicio.listarTodos()
@@ -93,7 +93,7 @@ public class MenuCatalogo {
   }
 
   private void opcionBuscarPorNombre() {
-    System.out.print("Texto a buscar (sin importar tildes ni mayúsculas): ");
+    System.out.print("Texto a buscar (sin importar tildes ni mayusculas): ");
     String texto = scanner.nextLine();
     List<ElementoCatalogo> lista = servicio.buscarPorNombre(texto);
     if (lista.isEmpty()) {
@@ -155,19 +155,19 @@ public class MenuCatalogo {
       System.out.println("1. Agregar un item");
       System.out.println("2. Editar un item");
       System.out.println("3. Eliminar un item");
-      System.out.println("0. Volver al menú (salir del modo administrador)");
-      int opcion = leerEntero("Opción admin: ");
+      System.out.println("0. Volver al menu (salir del modo administrador)");
+      int opcion = leerEntero("Opcion admin: ");
       try {
         switch (opcion) {
           case 1 -> agregarItem(rol);
           case 2 -> editarItem(rol);
           case 3 -> eliminarItem(rol);
           case 0 -> enAdmin = false;
-          default -> System.out.println("Opción inválida");
+          default -> System.out.println("Opcion invalida");
         }
       } catch (IllegalArgumentException | PermisoDenegadoException | ErrorDeGuardado e) {
         //no sale de modo admin, devuelve al otro menu
-        System.out.println("Error: " + e.getMessage() + "\nNo se guardó ningún cambio.");
+        System.out.println("Error: " + e.getMessage() + "\nNo se guardo ningun cambio.");
       }
     }
     System.out.println("Saliste del modo administrador.");
@@ -179,9 +179,9 @@ public class MenuCatalogo {
       return;
     }
     String[] columnas = servicio.columnasDe(categoria);
-    String[] valores = null; // todavía no se escribió nada
+    String[] valores = null; // todavia no se escribio nada
 
-    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacío un dato opcional):");
+    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacio un dato opcional):");
     ElementoCatalogo nuevo = null;
     while (nuevo == null) {
       valores = pedirValores(categoria, columnas, valores);
@@ -189,11 +189,11 @@ public class MenuCatalogo {
         nuevo = servicio.agregar(rol, categoria, valores);
       } catch (IllegalArgumentException e) {
         System.out.println("Error: " + e.getMessage());
-        if (!confirmar("¿Corregir los datos? (s/n): ")) {
-          System.out.println("No se guardó ningún cambio.");
+        if (!confirmar("Corregir los datos? (s/n): ")) {
+          System.out.println("No se guardo ningun cambio.");
           return;
         }
-        System.out.println("Enter conserva lo que escribiste. Escribí - para dejar un dato vacío.");
+        System.out.println("Enter conserva lo que escribiste. Escribi - para dejar un dato vacio.");
       }
     }
     System.out.println("\nItem agregado y guardado en el archivo:");
@@ -211,7 +211,7 @@ public class MenuCatalogo {
     String[] valores = servicio.valoresActuales(rol, id);
 
     System.out.println("Editando " + item);
-    System.out.println("Enter conserva el valor actual. Escribí - para dejar un dato vacío.");
+    System.out.println("Enter conserva el valor actual. Escribi - para dejar un dato vacio.");
     ElementoCatalogo editado = null;
     while (editado == null) {
       valores = pedirValores(item.getCategoria(), columnas, valores);
@@ -219,8 +219,8 @@ public class MenuCatalogo {
         editado = servicio.editar(rol, id, valores);
       } catch (IllegalArgumentException e) {
         System.out.println("Error: " + e.getMessage());
-        if (!confirmar("¿Corregir los datos? (s/n): ")) {
-          System.out.println("No se guardó ningún cambio.");
+        if (!confirmar("Corregir los datos? (s/n): ")) {
+          System.out.println("No se guardo ningun cambio.");
           return;
         }
       }
@@ -237,11 +237,11 @@ public class MenuCatalogo {
     ElementoCatalogo item = servicio.obtenerItem(id);
     System.out.println();
     System.out.print(detalle.armar(item));
-    if (confirmar("¿Eliminar este item definitivamente? (s/n): ")) {
+    if (confirmar("Eliminar este item definitivamente? (s/n): ")) {
       servicio.eliminar(rol, id);
-      System.out.println("Item eliminado del catálogo y del archivo.");
+      System.out.println("Item eliminado del catalogo y del archivo.");
     } else {
-      System.out.println("No se eliminó nada.");
+      System.out.println("No se elimino nada.");
     }
   }
 
@@ -268,14 +268,14 @@ public class MenuCatalogo {
     return scanner.nextLine().trim().equalsIgnoreCase("s");
   }
 
-  // Pide un número y repite hasta que esté entre minimo y maximo
+  // Pide un numero y repite hasta que este entre minimo y maximo
   private int leerEnRango(String mensaje, int minimo, int maximo) {
     while (true) {
       int numero = leerEntero(mensaje);
       if (numero >= minimo && numero <= maximo) {
         return numero;
       }
-      System.out.println("Elegí un número entre " + minimo + " y " + maximo);
+      System.out.println("Elegi un numero entre " + minimo + " y " + maximo);
     }
   }
 
@@ -292,8 +292,8 @@ public class MenuCatalogo {
         return " (mayor a 0; opcional)";
       case "tipo":
         return categoria == Categoria.ARMA ? " (T1, T2, T3)" : " (Bronce, Plata, Oro, Antigua)";
-      case "penalización":
-        return " (número negativo)";
+      case "penalizacion":
+        return " (numero negativo)";
       default:
         return "";
     }
@@ -313,7 +313,7 @@ public class MenuCatalogo {
     mostrarCategorias(categorias);
     System.out.println("0. Volver");
 
-        int eleccion = leerEnRango("Categoría: ", 0, categorias.length);
+        int eleccion = leerEnRango("Categoria: ", 0, categorias.length);
     if (eleccion == 0) {
       return null;
     }
@@ -336,7 +336,7 @@ public class MenuCatalogo {
     System.out.println("Total: " + lista.size());
   }
 
-  // Pide un número y repite hasta que el texto escrito realmente sea un entero
+  // Pide un numero y repite hasta que el texto escrito realmente sea un entero
   private int leerEntero(String mensaje) {
     while (true) {
       System.out.print(mensaje);
@@ -344,7 +344,7 @@ public class MenuCatalogo {
       try {
         return Integer.parseInt(texto);
       } catch (NumberFormatException e) {
-        System.out.println("Tenés que ingresar un número entero (escribiste \"" + texto + "\")");
+        System.out.println("Tenes que ingresar un numero entero (escribiste \"" + texto + "\")");
       }
     }
   }

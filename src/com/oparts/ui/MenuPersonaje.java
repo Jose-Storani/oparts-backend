@@ -39,10 +39,10 @@ public class MenuPersonaje {
             break;
           case "0":
             ejecutando = false;
-            System.out.println("Volviendo al menú principal...");
+            System.out.println("Volviendo al menu principal...");
             break;
           default:
-            System.out.println("Opción inválida");
+            System.out.println("Opcion invalida");
         }
       } catch (IllegalArgumentException e) {
         System.out.println("Error: " + e.getMessage());
@@ -56,9 +56,9 @@ public class MenuPersonaje {
     System.out.println("1. Crear personaje");
     System.out.println("2. Listar personajes");
     System.out.println("3. Ver ficha de un personaje");
-    System.out.println("4. Asignar valor a una estadística");
-    System.out.println("0. Volver al menú principal");
-    System.out.print("Elegí una opción: ");
+    System.out.println("4. Asignar valor a una estadistica");
+    System.out.println("0. Volver al menu principal");
+    System.out.print("Elegi una opcion: ");
   }
 
   private void crearPersonaje() {
@@ -66,7 +66,7 @@ public class MenuPersonaje {
     //luego cada dato entra en validaciones
        String nombre = pedirNombre();
     if (nombre == null) {
-      System.out.println("Creación cancelada.");
+      System.out.println("Creacion cancelada.");
       return;
     }
     int edad = pedirEdad();
@@ -97,6 +97,16 @@ public class MenuPersonaje {
     }
     Personaje p = servicio.obtenerPersonaje(id);
 
+    mostrarFicha(p);
+  }
+
+    private void mostrarFicha(Personaje p) {
+    System.out.println("\n--- FICHA DE PERSONAJE ---");
+    System.out.println("Id:     " + p.getId());
+    System.out.println("Nombre: " + p.getNombre());
+    System.out.println("Edad:   " + p.getEdad());
+    System.out.println("Clase:  " + p.getClase());
+    System.out.println("\nEstadisticas:");
     mostrarEstadisticas(p, false);
   }
 
@@ -108,7 +118,7 @@ public class MenuPersonaje {
       try {
         return Integer.parseInt(texto);
       } catch (NumberFormatException e) {
-        System.out.println("Tenés que ingresar un número entero (escribiste \"" + texto + "\")");
+        System.out.println("Tenes que ingresar un numero entero (escribiste \"" + texto + "\")");
       }
     }
   }
@@ -119,18 +129,24 @@ public class MenuPersonaje {
       if (numero >= minimo && numero <= maximo) {
         return numero;
       }
-      System.out.println("Elegí un número entre " + minimo + " y " + maximo);
+      System.out.println("Elegi un numero entre " + minimo + " y " + maximo);
     }
   }
 
-  // Devuelve null si dejan el nombre vacío (significa cancelar)
+  // Devuelve null si dejan el nombre vacio (significa cancelar)
   private String pedirNombre() {
-    System.out.print("Nombre (Enter vacio para cancelar): ");
-    String texto = scanner.nextLine();
-    if (texto.isBlank()) {
-      return null;
+    while (true) {
+      System.out.print("Nombre (Enter vacio para cancelar): ");
+      String texto = scanner.nextLine();
+      if (texto.isBlank()) {
+        return null;
+      }
+      try {
+        return Personaje.validarNombre(texto);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+      }
     }
-    return Personaje.validarNombre(texto);
   }
 
     private int pedirEdad() {
@@ -163,11 +179,11 @@ public class MenuPersonaje {
   Personaje p = servicio.obtenerPersonaje(id);
 
     Estadistica[] estadisticas = Estadistica.values();
-    System.out.println("Estadísticas de " + p.getNombre() + ":");
+    System.out.println("Estadisticas de " + p.getNombre() + ":");
     mostrarEstadisticas(p, true);
 
     //cancela con 0
-        int numero = leerNumeroEnRango("Elegí una estadística (0 para volver): ", 0, estadisticas.length);
+        int numero = leerNumeroEnRango("Elegi una estadistica (0 para volver): ", 0, estadisticas.length);
     if (numero == 0) {
       return;
     }

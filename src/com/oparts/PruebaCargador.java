@@ -21,7 +21,7 @@ public class PruebaCargador {
     System.out.println("Rechazados: " + resultado.getRechazos().size());
 
     for (Rechazo r : resultado.getRechazos()) {
-      System.out.println("  Línea " + r.getNumeroLinea() + ": " + r.getMotivo());
+      System.out.println("  Linea " + r.getNumeroLinea() + ": " + r.getMotivo());
       System.out.println("     " + recortar(r.getTexto(), 70));
     }
   }

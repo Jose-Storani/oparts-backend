@@ -16,7 +16,7 @@ public abstract class ItemConRareza extends ItemConEfecto {
   // Categorias que requieran si o si Rareza, llaman a esto en su constructor
   protected void exigirRareza() {
     if (rareza == null) {
-      throw new IllegalArgumentException("La rareza no puede estar vacía");
+      throw new IllegalArgumentException("La rareza no puede estar vacia");
     }
   }
 }

@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// Guarda el catálogo en memoria
+// Guarda el catalogo en memoria
 public class CatalogoRepository {
   // Clave = id del item, linkedHashMap para que listarTodos devuelva los items en el mismo orden que el archivo.
   private final Map<Integer, ElementoCatalogo> catalogoEnMemoria = new LinkedHashMap<>();
@@ -59,7 +59,7 @@ public class CatalogoRepository {
     return resultado;
   }
 
-  // Busca por parte del nombre sin importar mayús ni tildes:
+  // Busca por parte del nombre sin importar mayus ni tildes:
   public List<ElementoCatalogo> buscarPorNombre(String texto) {
     List<ElementoCatalogo> resultado = new ArrayList<>();
     if (texto == null || texto.isBlank()) {
@@ -74,7 +74,7 @@ public class CatalogoRepository {
     return resultado;
   }
 
-  // Devuelve null si no existe ningún item con ese id.
+  // Devuelve null si no existe ningun item con ese id.
   public ElementoCatalogo buscarPorId(int id) {
     return catalogoEnMemoria.get(id); 
   }
@@ -155,7 +155,7 @@ public class CatalogoRepository {
   private ElementoCatalogo existeEnMemoria(int id) {
     ElementoCatalogo item = catalogoEnMemoria.get(id);
     if (item == null) {
-      throw new IllegalArgumentException("No se encontró un item con el id " + id);
+      throw new IllegalArgumentException("No se encontro un item con el id " + id);
     }
     return item;
   }

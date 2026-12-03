@@ -10,6 +10,17 @@ final class Validaciones {
     return valor.trim();
   }
 
+  //metodo para que no permita poner en clase o demas, un numero y que lo tome como ok
+    static String textoConLetras(String valor, String mensajeVacio, String mensajeSinLetras) {
+    String limpio = textoNoVacio(valor, mensajeVacio);
+    for (int i = 0; i < limpio.length(); i++) {
+      if (Character.isLetter(limpio.charAt(i))) {
+        return limpio;
+      }
+    }
+    throw new IllegalArgumentException(mensajeSinLetras);
+  }
+
   static String textoOpcional(String valor) {
     if (valor == null) {
       return "";

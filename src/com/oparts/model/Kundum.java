@@ -15,7 +15,7 @@ public class Kundum extends Item {
 
   private static String nombreDe(TipoKundum tipo) {
     if (tipo == null) {
-      throw new IllegalArgumentException("El tipo de Kundum no puede estar vacío");
+      throw new IllegalArgumentException("El tipo de Kundum no puede estar vacio");
     }
     return "Kundum de " + tipo.getEtiqueta();
   }
