@@ -79,7 +79,7 @@ public class MenuCatalogo {
     System.out.println(todos + ". TODOS (" + servicio.cantidad() + ")");
     System.out.println("0. Volver");
 
-    int eleccion = leerEntero("Categoría: ");
+    int eleccion = leerEnRango("Categoría: ", 0, todos);
     if (eleccion == 0) {
       return;
     }
@@ -104,15 +104,29 @@ public class MenuCatalogo {
   }
 
   private void opcionVerDetalle() {
-    int id = leerEntero("Id del item: ");
+        int id = leerEntero("Id del item (0 para volver): ");
+    if (id == 0) {                                          
+      return;
+    }
     ElementoCatalogo item = servicio.obtenerItem(id); // si no existe, lanza el error que atrapa iniciar()
     System.out.println();
     System.out.print(detalle.armar(item));
   }
 
   private void opcionFiltrarPorRareza() {
-    System.out.print("Rareza (E, D, C, B, A, S, SS, SSS): ");
-    Rareza rareza = Rareza.desdeTexto(scanner.nextLine()); 
+      Rareza rareza = null;
+    while (rareza == null) {
+      System.out.print("Rareza (E, D, C, B, A, S, SS, SSS; Enter para volver): ");
+      String texto = scanner.nextLine();
+      if (texto.isBlank()) {
+        return;
+      }
+      try {
+        rareza = Rareza.desdeTexto(texto);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+      }
+    } 
     List<ElementoCatalogo> lista = servicio.listarPorRareza(rareza);
     if (lista.isEmpty()) {
       System.out.println("No hay items con rareza " + rareza);
@@ -159,62 +173,109 @@ public class MenuCatalogo {
     System.out.println("Saliste del modo administrador.");
   }
 
-  private void agregarItem(Rol rol) {
+   private void agregarItem(Rol rol) {
     Categoria categoria = elegirCategoria();
     if (categoria == null) {
       return;
     }
     String[] columnas = servicio.columnasDe(categoria);
-    String[] valores = new String[columnas.length];
+    String[] valores = null; // todavía no se escribió nada
 
-    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacio un dato opcional):");
-    for (int i = 0; i < columnas.length; i++) {
-      System.out.print("  " + columnas[i] + ayuda(categoria, columnas[i]) + ": ");
-      valores[i] = scanner.nextLine();
+    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacío un dato opcional):");
+    ElementoCatalogo nuevo = null;
+    while (nuevo == null) {
+      valores = pedirValores(categoria, columnas, valores);
+      try {
+        nuevo = servicio.agregar(rol, categoria, valores);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+        if (!confirmar("¿Corregir los datos? (s/n): ")) {
+          System.out.println("No se guardó ningún cambio.");
+          return;
+        }
+        System.out.println("Enter conserva lo que escribiste. Escribí - para dejar un dato vacío.");
+      }
     }
-
-    ElementoCatalogo nuevo = servicio.agregar(rol, categoria, valores);
     System.out.println("\nItem agregado y guardado en el archivo:");
     System.out.print(detalle.armar(nuevo));
   }
 
+  //corregido que no se permitia volver en caso de no saber el id del item
   private void editarItem(Rol rol) {
-    int id = leerEntero("Id del item a editar: ");
+        int id = leerEntero("Id del item (0 para volver): ");
+    if (id == 0) {                                          
+      return;
+    }
     ElementoCatalogo item = servicio.obtenerItem(id);
     String[] columnas = servicio.columnasDe(item.getCategoria());
-    String[] actuales = servicio.valoresActuales(rol, id);
-    String[] nuevos = new String[columnas.length];
+    String[] valores = servicio.valoresActuales(rol, id);
 
     System.out.println("Editando " + item);
     System.out.println("Enter conserva el valor actual. Escribí - para dejar un dato vacío.");
-    for (int i = 0; i < columnas.length; i++) {
-      System.out.print("  " + columnas[i] + " [" + actuales[i] + "]: ");
-      String entrada = scanner.nextLine();
-      if (entrada.isBlank()) {
-        nuevos[i] = actuales[i];
-      } else if (entrada.trim().equals("-")) {
-        nuevos[i] = "";
-      } else {
-        nuevos[i] = entrada;
+    ElementoCatalogo editado = null;
+    while (editado == null) {
+      valores = pedirValores(item.getCategoria(), columnas, valores);
+      try {
+        editado = servicio.editar(rol, id, valores);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+        if (!confirmar("¿Corregir los datos? (s/n): ")) {
+          System.out.println("No se guardó ningún cambio.");
+          return;
+        }
       }
     }
-
-    ElementoCatalogo editado = servicio.editar(rol, id, nuevos);
     System.out.println("\nItem actualizado y guardado en el archivo:");
     System.out.print(detalle.armar(editado));
   }
 
   private void eliminarItem(Rol rol) {
-    int id = leerEntero("Id del item a eliminar: ");
+        int id = leerEntero("Id del item (0 para volver): ");  
+    if (id == 0) {                                          
+      return;
+    }
     ElementoCatalogo item = servicio.obtenerItem(id);
     System.out.println();
     System.out.print(detalle.armar(item));
-    System.out.print("¿Eliminar este item definitivamente? (s/n): ");
-    if (scanner.nextLine().trim().equalsIgnoreCase("s")) {
+    if (confirmar("¿Eliminar este item definitivamente? (s/n): ")) {
       servicio.eliminar(rol, id);
       System.out.println("Item eliminado del catálogo y del archivo.");
     } else {
       System.out.println("No se eliminó nada.");
+    }
+  }
+
+   private String[] pedirValores(Categoria categoria, String[] columnas, String[] anteriores) {
+    String[] valores = new String[columnas.length];
+    for (int i = 0; i < columnas.length; i++) {
+      String anterior = (anteriores == null) ? "" : anteriores[i];
+      String sugerencia = anterior.isEmpty() ? "" : " [" + anterior + "]";
+      System.out.print("  " + columnas[i] + ayuda(categoria, columnas[i]) + sugerencia + ": ");
+      String entrada = scanner.nextLine();
+      if (entrada.isBlank()) {
+        valores[i] = anterior;
+      } else if (entrada.trim().equals("-")) {
+        valores[i] = "";
+      } else {
+        valores[i] = entrada;
+      }
+    }
+    return valores;
+  }
+
+  private boolean confirmar(String mensaje) {
+    System.out.print(mensaje);
+    return scanner.nextLine().trim().equalsIgnoreCase("s");
+  }
+
+  // Pide un número y repite hasta que esté entre minimo y maximo
+  private int leerEnRango(String mensaje, int minimo, int maximo) {
+    while (true) {
+      int numero = leerEntero(mensaje);
+      if (numero >= minimo && numero <= maximo) {
+        return numero;
+      }
+      System.out.println("Elegí un número entre " + minimo + " y " + maximo);
     }
   }
 
@@ -252,12 +313,9 @@ public class MenuCatalogo {
     mostrarCategorias(categorias);
     System.out.println("0. Volver");
 
-    int eleccion = leerEntero("Categoría: ");
+        int eleccion = leerEnRango("Categoría: ", 0, categorias.length);
     if (eleccion == 0) {
       return null;
-    }
-    if (eleccion < 1 || eleccion > categorias.length) {
-      throw new IllegalArgumentException("Esa categoría no existe");
     }
     return categorias[eleccion - 1];
   }

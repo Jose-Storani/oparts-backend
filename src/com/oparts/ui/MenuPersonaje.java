@@ -62,11 +62,15 @@ public class MenuPersonaje {
   }
 
   private void crearPersonaje() {
-    System.out.print("Nombre: ");
-    String nombre = scanner.nextLine();
-    int edad = leerNumero("Edad: ");
-    System.out.print("Clase: ");
-    String clase = scanner.nextLine();
+    //si pones vacio, te vuelve atras, es una forma de arrepentirse de la creacion
+    //luego cada dato entra en validaciones
+       String nombre = pedirNombre();
+    if (nombre == null) {
+      System.out.println("Creación cancelada.");
+      return;
+    }
+    int edad = pedirEdad();
+    String clase = pedirClase();
 
     Personaje creado = servicio.crearPersonaje(nombre, edad, clase);
     System.out.println("Personaje creado con id " + creado.getId() + ": " + creado);
@@ -86,7 +90,11 @@ public class MenuPersonaje {
   }
 
   private void verFicha() {
-    int id = leerNumero("Id del personaje: ");
+    //cancela con 0
+        int id = leerNumero("Id del personaje (0 para volver): ");
+    if (id == 0) {
+      return;
+    }
     Personaje p = servicio.obtenerPersonaje(id);
 
     mostrarEstadisticas(p, false);
@@ -94,33 +102,86 @@ public class MenuPersonaje {
 
   //revisar metodo similar en el otro menu
   private int leerNumero(String mensaje) {
-    System.out.print(mensaje);
-    String texto = scanner.nextLine();
+    while (true) {
+      System.out.print(mensaje);
+      String texto = scanner.nextLine().trim();
+      try {
+        return Integer.parseInt(texto);
+      } catch (NumberFormatException e) {
+        System.out.println("Tenés que ingresar un número entero (escribiste \"" + texto + "\")");
+      }
+    }
+  }
 
-    try {
-      return Integer.parseInt(texto.trim());
-    } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("Tenés que ingresar un número entero");
+    private int leerNumeroEnRango(String mensaje, int minimo, int maximo) {
+    while (true) {
+      int numero = leerNumero(mensaje);
+      if (numero >= minimo && numero <= maximo) {
+        return numero;
+      }
+      System.out.println("Elegí un número entre " + minimo + " y " + maximo);
+    }
+  }
+
+  // Devuelve null si dejan el nombre vacío (significa cancelar)
+  private String pedirNombre() {
+    System.out.print("Nombre (Enter vacio para cancelar): ");
+    String texto = scanner.nextLine();
+    if (texto.isBlank()) {
+      return null;
+    }
+    return Personaje.validarNombre(texto);
+  }
+
+    private int pedirEdad() {
+    while (true) {
+      int edad = leerNumero("Edad: ");
+      try {
+        return Personaje.validarEdad(edad);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+      }
+    }
+  }
+
+    private String pedirClase() {
+    while (true) {
+      System.out.print("Clase: ");
+      try {
+        return Personaje.validarClase(scanner.nextLine());
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+      }
     }
   }
 //UNIFICAR MOSTRAR ESTADISTICAS CON UN METODO PARA NO REPETIR
   private void asignarEstadistica() {
-  int id = leerNumero("Id del personaje: ");
+      int id = leerNumero("Id del personaje (0 para volver): ");
+    if (id == 0) {
+      return;
+    }
   Personaje p = servicio.obtenerPersonaje(id);
 
     Estadistica[] estadisticas = Estadistica.values();
     System.out.println("Estadísticas de " + p.getNombre() + ":");
     mostrarEstadisticas(p, true);
 
-  int numero = leerNumero("Elegí una estadística: ");
-  if (numero < 1 || numero > estadisticas.length) {
-    throw new IllegalArgumentException(
-        "Elegí un número entre 1 y " + estadisticas.length);
-  }
-  Estadistica elegida = estadisticas[numero - 1];
+    //cancela con 0
+        int numero = leerNumeroEnRango("Elegí una estadística (0 para volver): ", 0, estadisticas.length);
+    if (numero == 0) {
+      return;
+    }
+    Estadistica elegida = estadisticas[numero - 1];
 
-  int valor = leerNumero("Nuevo valor para " + elegida + ": ");
-  Personaje actualizado = servicio.asignarEstadistica(id, elegida, valor);
+    Personaje actualizado = null;
+    while (actualizado == null) {
+      int valor = leerNumero("Nuevo valor para " + elegida + ": ");
+      try {
+        actualizado = servicio.asignarEstadistica(id, elegida, valor);
+      } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+      }
+    }
 
   System.out.println(elegida + " de " + actualizado.getNombre()
       + " ahora vale " + actualizado.getEstadistica(elegida));
