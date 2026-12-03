@@ -9,10 +9,11 @@ import java.util.Scanner;
 
 public class MenuPersonaje {
   private final PersonajeService servicio;
-  private final Scanner scanner = new Scanner(System.in);
+  private final Scanner scanner; // lo crea y lo cierra App
 
-  public MenuPersonaje(PersonajeService servicio){
+  public MenuPersonaje(PersonajeService servicio, Scanner scanner){
     this.servicio = servicio;
+    this.scanner = scanner;
   }
 
    public void iniciar() {
@@ -38,26 +39,25 @@ public class MenuPersonaje {
             break;
           case "0":
             ejecutando = false;
-            System.out.println("Cerrando O-Parts...");
+            System.out.println("Volviendo al menú principal...");
             break;
           default:
             System.out.println("Opción inválida");
         }
       } catch (IllegalArgumentException e) {
         System.out.println("Error: " + e.getMessage());
-      }
+      } //enviado desde el constructor de Personaje, el servicio y las estadisticas
     }
 
-    scanner.close();
   }
 
   private void mostrarMenu() {
-    System.out.println("\n=== O-PARTS ===");
+    System.out.println("\n=== PERSONAJES ===");
     System.out.println("1. Crear personaje");
     System.out.println("2. Listar personajes");
     System.out.println("3. Ver ficha de un personaje");
     System.out.println("4. Asignar valor a una estadística");
-    System.out.println("0. Salir");
+    System.out.println("0. Volver al menú principal");
     System.out.print("Elegí una opción: ");
   }
 
@@ -89,12 +89,10 @@ public class MenuPersonaje {
     int id = leerNumero("Id del personaje: ");
     Personaje p = servicio.obtenerPersonaje(id);
 
-    System.out.println("--- " + p + " ---");
-    for (Estadistica e : Estadistica.values()) {
-      System.out.println(e + ": " + p.getEstadistica(e));
-    }
+    mostrarEstadisticas(p, false);
   }
 
+  //revisar metodo similar en el otro menu
   private int leerNumero(String mensaje) {
     System.out.print(mensaje);
     String texto = scanner.nextLine();
@@ -105,17 +103,14 @@ public class MenuPersonaje {
       throw new IllegalArgumentException("Tenés que ingresar un número entero");
     }
   }
-
+//UNIFICAR MOSTRAR ESTADISTICAS CON UN METODO PARA NO REPETIR
   private void asignarEstadistica() {
   int id = leerNumero("Id del personaje: ");
   Personaje p = servicio.obtenerPersonaje(id);
 
-  Estadistica[] estadisticas = Estadistica.values();
-  System.out.println("Estadísticas de " + p.getNombre() + ":");
-  for (int i = 0; i < estadisticas.length; i++) {
-    System.out.println((i + 1) + ". " + estadisticas[i]
-        + " (actual: " + p.getEstadistica(estadisticas[i]) + ")");
-  }
+    Estadistica[] estadisticas = Estadistica.values();
+    System.out.println("Estadísticas de " + p.getNombre() + ":");
+    mostrarEstadisticas(p, true);
 
   int numero = leerNumero("Elegí una estadística: ");
   if (numero < 1 || numero > estadisticas.length) {
@@ -130,6 +125,15 @@ public class MenuPersonaje {
   System.out.println(elegida + " de " + actualizado.getNombre()
       + " ahora vale " + actualizado.getEstadistica(elegida));
 }
+
+private void mostrarEstadisticas(Personaje p, boolean numeradas) {
+  Estadistica[] estadisticas = Estadistica.values();
+  for (int i = 0; i < estadisticas.length; i++) {
+    String numero = numeradas ? (i + 1) + ". " : "";
+    System.out.println(numero + estadisticas[i] + ": " + p.getEstadistica(estadisticas[i]));
+  }
+}
+
 
 
 }

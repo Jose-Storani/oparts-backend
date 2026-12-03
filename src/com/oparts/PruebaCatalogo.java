@@ -2,6 +2,7 @@ package com.oparts;
 
 import com.oparts.model.Categoria;
 import com.oparts.model.ElementoCatalogo;
+import com.oparts.repository.ArchivoCatalogo;
 import com.oparts.repository.CargadorCatalogo;
 import com.oparts.repository.CatalogoRepository;
 import com.oparts.repository.ResultadoCarga;
@@ -13,11 +14,12 @@ import java.util.List;
 
 public class PruebaCatalogo {
   public static void main(String[] args) throws IOException {
+    Path ruta = Path.of("catalogo.txt");
     // 1. Cargar el archivo (lo que ya teníamos)
-    ResultadoCarga resultado = new CargadorCatalogo().cargar(Path.of("catalogo.txt"));
+    ResultadoCarga resultado = new CargadorCatalogo().cargar(ruta);
 
     // 2. Armar el repositorio con los items que sí se pudieron cargar
-    CatalogoRepository catalogo = new CatalogoRepository(resultado.getCargados());
+    CatalogoRepository catalogo = new CatalogoRepository(resultado.getCargados(),new ArchivoCatalogo(ruta));
 
     // 3. Reporte de la carga
     System.out.println("=== REPORTE DE CARGA ===");

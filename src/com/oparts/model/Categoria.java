@@ -3,7 +3,7 @@ package com.oparts.model;
 public enum Categoria {
   CYBERPUNK, STEAMPUNK, OPART, ARMA, MAGICO, BASICO, VEHICULO, KUNDUM, KUNDUM_ITEM;
 
-  public static Categoria desde(String texto) {
+  public static Categoria desdeTexto(String texto) {
     if (texto == null || texto.isBlank()) {
       throw new IllegalArgumentException("La categoría no puede estar vacía");
     }

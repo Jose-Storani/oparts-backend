@@ -1,7 +1,7 @@
 package com.oparts.model;
 
 final class Validaciones {
-  private Validaciones() { }
+ private Validaciones() { } //nadie va a llamar a validaciones con new Validaciones
 
   static String textoNoVacio(String valor, String mensaje) {
     if (valor == null || valor.isBlank()) {

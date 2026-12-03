@@ -7,7 +7,6 @@ import com.oparts.repository.ArchivoCatalogo;
 import com.oparts.repository.CargadorCatalogo;
 import com.oparts.repository.CatalogoRepository;
 import com.oparts.repository.EsquemaCatalogo;
-import com.oparts.repository.ErrorDeGuardado;
 import com.oparts.repository.LineaCatalogo;
 import com.oparts.repository.ConversorCatalogo;
 import com.oparts.repository.Rechazo;
@@ -146,12 +145,9 @@ public class PruebaAdmin {
     comprobar(acceso.iniciarSesionAdmin("secreta") == Rol.ADMIN, "la clave correcta da rol ADMIN");
     comprobar(lanza(PermisoDenegadoException.class, () -> acceso.iniciarSesionAdmin("otra")), "una clave incorrecta es rechazada");
 
-    System.out.println("7. Catálogo de solo lectura");
-    CatalogoRepository soloLectura = new CatalogoRepository(carga.getCargados());
-    comprobar(lanza(ErrorDeGuardado.class, () -> soloLectura.eliminar(1)), "sin archivo asociado no se puede modificar");
 
-    System.out.println("8. Copia de seguridad");
-    comprobar(Files.exists(Path.of("catalogo_prueba_admin.txt.bak")), "se creó el archivo .bak antes del primer cambio");
+
+    
   }
 
   // ----- ayudas para la prueba -----

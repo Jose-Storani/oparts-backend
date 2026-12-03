@@ -12,13 +12,9 @@ import com.oparts.model.OPart;
 import com.oparts.model.Rareza;
 import com.oparts.model.Vehiculo;
 
-// Describe cómo se ve cada categoría en el archivo. Es lo contrario de ConversorCatalogo:
-//   ConversorCatalogo: línea de texto  ->  objeto
-//   EsquemaCatalogo:   objeto          ->  valores de texto  ->  línea
-// Los valores van en el MISMO orden que las columnas del archivo (sin categoría ni id).
-public class EsquemaCatalogo {
 
-  // Nombres de las columnas de cada categoría (se usan para pedir los datos al admin)
+public class EsquemaCatalogo {
+//para mostrar al admin dependiendo la categoria
   public static String[] columnas(Categoria categoria) {
     switch (categoria) {
       case CYBERPUNK:
@@ -45,9 +41,9 @@ public class EsquemaCatalogo {
     }
   }
 
-  // Valores actuales de un item, listos para mostrarlos o volver a escribirlos
+  // Valores actuales del item
   public static String[] valoresDe(ElementoCatalogo e) {
-    // La categoría garantiza de qué clase es el objeto, por eso los casts son seguros
+    // hago cast porque ElementoCatologo no conoce los otros metodos
     switch (e.getCategoria()) {
       case CYBERPUNK:
       case STEAMPUNK: {

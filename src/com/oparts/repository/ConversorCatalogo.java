@@ -7,16 +7,16 @@ public class ConversorCatalogo {
   public ElementoCatalogo convertir(LineaCatalogo linea) {
     String[] c = linea.getCampos();
 
-    Categoria categoria = Categoria.desde(c[0]);
+    Categoria categoria = Categoria.desdeTexto(c[0]);
 
     int esperados = camposEsperados(categoria);
     if (c.length != esperados) {
-      throw new IllegalArgumentException("Para " + categoria + " se esperaban " + esperados
-          + " campos y hay " + c.length);
+      throw new IllegalArgumentException("Para " + categoria + " se esperaban " + esperados + " campos y hay " + c.length);
     }
 
     int id = entero(c[1], "id");
 
+    //crea el objeto segun categoria
     switch (categoria) {
       case CYBERPUNK:
         return new CyberPunk(id, c[2], c[3], c[4], rarezaOpcional(c[5]), entero(c[6], "precio"));
@@ -26,7 +26,7 @@ public class ConversorCatalogo {
         return new OPart(id, c[2], c[3], c[4], rarezaOpcional(c[5]), entero(c[6], "precio"),
             enteroOpcional(c[7], "afinidad"), enteroOpcional(c[8], "costoMP"), rarezaOpcional(c[9]));
       case ARMA:
-        return new Arma(id, c[2], TipoArma.desde(c[3]), entero(c[4], "dificultad"), c[5],
+        return new Arma(id, c[2], TipoArma.desdeTexto(c[3]), entero(c[4], "dificultad"), c[5],
             entero(c[6], "durabilidad"), entero(c[7], "penalizacion"), entero(c[8], "precio"));
       case MAGICO:
         return new Magico(id, c[2], c[3], c[4], entero(c[5], "precio"));
@@ -35,7 +35,7 @@ public class ConversorCatalogo {
       case VEHICULO:
         return new Vehiculo(id, c[2], entero(c[3], "precioMin"), entero(c[4], "precioMax"));
       case KUNDUM:
-        return new Kundum(id, TipoKundum.desde(c[2]), entero(c[3], "precio"));
+        return new Kundum(id, TipoKundum.desdeTexto(c[2]), entero(c[3], "precio"));
       case KUNDUM_ITEM:
         return new KundumItem(id, c[2], c[3], c[4]);
       default:
@@ -81,6 +81,6 @@ public class ConversorCatalogo {
     if (texto.isBlank()) {
       return null;
     }
-    return Rareza.desde(texto);
+    return Rareza.desdeTexto(texto);
   }
 }

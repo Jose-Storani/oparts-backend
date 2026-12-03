@@ -4,7 +4,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public class Estadisticas {
-  private final Map<Estadistica, Integer> valoresEstadisticas = new EnumMap<>(Estadistica.class);
+  private final Map<Estadistica, Integer> valoresEstadisticas = new EnumMap<Estadistica,Integer>(Estadistica.class);
 
   public Estadisticas(){
     for(Estadistica e : Estadistica.values()){

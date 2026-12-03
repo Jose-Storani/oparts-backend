@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// Arma el reporte de la carga. NO imprime: devuelve las líneas de texto y
-// la UI decide cómo mostrarlas. Decidir qué cuenta como "dato incompleto"
-// es una regla del programa, por eso vive en el servicio.
+
 public class InformeCarga {
 
   public List<String> generar(ResultadoCarga resultado, CatalogoRepository catalogo) {
@@ -24,9 +22,10 @@ public class InformeCarga {
 
     lineas.add("");
     lineas.add("Por categoría:");
-    for (Map.Entry<Categoria, Integer> par : catalogo.contarPorCategoria().entrySet()) {
-      lineas.add("  " + par.getKey() + ": " + par.getValue());
-    }
+    Map<Categoria, Integer> cuentas = catalogo.contarPorCategoria();
+      for (Categoria c : Categoria.values()) {
+      lineas.add("  " + c + ": " + cuentas.get(c));
+}
 
     lineas.add("");
     lineas.add("Avisos de datos incompletos (se cargaron igual):");

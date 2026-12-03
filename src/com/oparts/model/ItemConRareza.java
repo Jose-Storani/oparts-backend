@@ -1,7 +1,7 @@
 package com.oparts.model;
 
 public abstract class ItemConRareza extends ItemConEfecto {
-  private Rareza rareza; // null significa "sin definir"
+  private Rareza rareza; 
 
   protected ItemConRareza(int id, String nombre, String descripcion, String efecto,
       Rareza rareza, int precio) {
@@ -13,7 +13,7 @@ public abstract class ItemConRareza extends ItemConEfecto {
 
   public boolean tieneRareza() { return rareza != null; }
 
-  // Las categorías donde la rareza es obligatoria llaman a este método en su constructor
+  // Categorias que requieran si o si Rareza, llaman a esto en su constructor
   protected void exigirRareza() {
     if (rareza == null) {
       throw new IllegalArgumentException("La rareza no puede estar vacía");

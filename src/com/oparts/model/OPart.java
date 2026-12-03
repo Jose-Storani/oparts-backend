@@ -1,10 +1,10 @@
 package com.oparts.model;
 
 public class OPart extends ItemConRareza {
-  // null significa "sin completar": el admin los carga más adelante
+  //admin los carga más adelante:
   private Integer afinidad;
   private Integer costoMP;
-  private Rareza rango;
+  private Rareza rango; //la rareza y rango comparten enums
 
   public OPart(int id, String nombre, String descripcion, String efecto, Rareza rareza,
       int precio, Integer afinidad, Integer costoMP, Rareza rango) {

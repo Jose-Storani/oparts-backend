@@ -8,8 +8,8 @@ import com.oparts.repository.CatalogoRepository;
 import java.util.List;
 import java.util.Map;
 
-// Operaciones del catálogo. Consultar lo puede hacer cualquiera;
-// agregar, editar y eliminar exigen ser administrador.
+// operaciones del catalogo. Consultar lo puede hacer cualquiera;
+// agregar, editar y eliminar solo admin
 public class CatalogoService {
   private final CatalogoRepository repositorio;
 
@@ -17,7 +17,7 @@ public class CatalogoService {
     this.repositorio = repositorio;
   }
 
-  // ---------- Consultas (jugador y admin) ----------
+  //consultas
 
   public int cantidad() {
     return repositorio.cantidad();
@@ -48,12 +48,12 @@ public class CatalogoService {
     if (item == null) {
       throw new IllegalArgumentException("No se encontró un item con el id " + id);
     }
-    return item; // a partir de acá, nadie más tiene que preocuparse por el null
+    return item; 
   }
 
-  // ---------- Modificaciones (solo admin) ----------
+  // solo admin
 
-  // Nombres de las columnas de una categoría, para que la UI sepa qué datos pedir
+  
   public String[] columnasDe(Categoria categoria) {
     return repositorio.columnas(categoria);
   }

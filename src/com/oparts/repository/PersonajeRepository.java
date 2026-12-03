@@ -14,6 +14,7 @@ public class PersonajeRepository {
     return p;
   }
 
+  //copia para no modificar el original
   public List<Personaje> listarTodos() {
     return new ArrayList<>(personajes);
   }

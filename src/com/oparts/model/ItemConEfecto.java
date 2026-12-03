@@ -10,7 +10,7 @@ public abstract class ItemConEfecto extends ItemConDescripcion {
 
   public String getEfecto() { return efecto; }
 
-  // Las categorías donde el efecto es obligatorio llaman a este método en su constructor
+  // Categorias que requieran si o si Efecto, llaman a esto en su constructor
   protected void exigirEfecto() {
     if (efecto.isEmpty()) {
       throw new IllegalArgumentException("El efecto no puede estar vacío");

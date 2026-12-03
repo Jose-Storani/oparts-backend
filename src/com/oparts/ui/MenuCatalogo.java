@@ -12,8 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-// Menú del catálogo. Solo lee, imprime y llama a los servicios.
-// Todos pueden consultar; la opción 6 pide la clave de administrador para modificar.
 public class MenuCatalogo {
   private static final int ITEMS_POR_PAGINA = 20;
 
@@ -22,17 +20,18 @@ public class MenuCatalogo {
   private final List<String> informeCarga;
   private final int rechazados;
   private final DetalleItem detalle = new DetalleItem();
-  private final Scanner scanner = new Scanner(System.in);
+  private final Scanner scanner; 
 
   public MenuCatalogo(CatalogoService servicio, AccesoService acceso,
-      List<String> informeCarga, int rechazados) {
+      List<String> informeCarga, int rechazados, Scanner scanner) {
     this.servicio = servicio;
     this.acceso = acceso;
     this.informeCarga = informeCarga;
     this.rechazados = rechazados;
+    this.scanner = scanner;
   }
 
-  public void ejecutar() {
+  public void iniciar() {
     System.out.println("=== CATÁLOGO O-PARTS ===");
     System.out.println(servicio.cantidad() + " items cargados"
         + (rechazados > 0 ? " (" + rechazados + " líneas con errores: ver opción 5)" : ""));
@@ -53,11 +52,11 @@ public class MenuCatalogo {
           default -> System.out.println("Opción inválida");
         }
       } catch (IllegalArgumentException | PermisoDenegadoException | ErrorDeGuardado e) {
-        // Las capas de abajo avisan con excepciones; acá se convierten en un mensaje
+        // Las capas de abajo avisan con excepciones se convierten en un mensaje
         System.out.println("Error: " + e.getMessage());
       }
     }
-    System.out.println("Hasta luego.");
+    System.out.println("Volviendo al menú principal...");
   }
 
   private void mostrarMenu() {
@@ -68,10 +67,10 @@ public class MenuCatalogo {
     System.out.println("4. Filtrar por rareza");
     System.out.println("5. Ver reporte de carga del archivo");
     System.out.println("6. Modo administrador (agregar / editar / eliminar)");
-    System.out.println("0. Salir");
+    System.out.println("0. Volver al menú principal");
   }
 
-  // ======================= CONSULTAS =======================
+  // consultas
 
   private void opcionListarPorCategoria() {
     Categoria[] categorias = Categoria.values();
@@ -106,14 +105,14 @@ public class MenuCatalogo {
 
   private void opcionVerDetalle() {
     int id = leerEntero("Id del item: ");
-    ElementoCatalogo item = servicio.obtenerItem(id); // si no existe, lanza el error que atrapa ejecutar()
+    ElementoCatalogo item = servicio.obtenerItem(id); // si no existe, lanza el error que atrapa iniciar()
     System.out.println();
     System.out.print(detalle.armar(item));
   }
 
   private void opcionFiltrarPorRareza() {
     System.out.print("Rareza (E, D, C, B, A, S, SS, SSS): ");
-    Rareza rareza = Rareza.desde(scanner.nextLine()); // si es inválida, lanza el error que atrapa ejecutar()
+    Rareza rareza = Rareza.desdeTexto(scanner.nextLine()); 
     List<ElementoCatalogo> lista = servicio.listarPorRareza(rareza);
     if (lista.isEmpty()) {
       System.out.println("No hay items con rareza " + rareza);
@@ -129,11 +128,11 @@ public class MenuCatalogo {
     }
   }
 
-  // ======================= MODO ADMINISTRADOR =======================
+  // solo admin
 
   private void opcionModoAdmin() {
     System.out.print("Clave de administrador: ");
-    Rol rol = acceso.iniciarSesionAdmin(scanner.nextLine()); // clave incorrecta: lanza el error que atrapa ejecutar()
+    Rol rol = acceso.iniciarSesionAdmin(scanner.nextLine()); // clave incorrecta: lanza el error que atrapa iniciar()
     System.out.println("Modo administrador activado.");
 
     boolean enAdmin = true;
@@ -153,7 +152,7 @@ public class MenuCatalogo {
           default -> System.out.println("Opción inválida");
         }
       } catch (IllegalArgumentException | PermisoDenegadoException | ErrorDeGuardado e) {
-        // Un error acá NO saca al admin de su modo: vuelve a este menú y no se guardó nada
+        //no sale de modo admin, devuelve al otro menu
         System.out.println("Error: " + e.getMessage() + "\nNo se guardó ningún cambio.");
       }
     }
@@ -168,7 +167,7 @@ public class MenuCatalogo {
     String[] columnas = servicio.columnasDe(categoria);
     String[] valores = new String[columnas.length];
 
-    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacío un dato opcional):");
+    System.out.println("Datos del nuevo " + categoria + " (Enter deja vacio un dato opcional):");
     for (int i = 0; i < columnas.length; i++) {
       System.out.print("  " + columnas[i] + ayuda(categoria, columnas[i]) + ": ");
       valores[i] = scanner.nextLine();
@@ -239,7 +238,6 @@ public class MenuCatalogo {
     }
   }
 
-  // ======================= AYUDAS DE PANTALLA =======================
 
   private void mostrarCategorias(Categoria[] categorias) {
     Map<Categoria, Integer> cuentas = servicio.contarPorCategoria();
@@ -248,7 +246,7 @@ public class MenuCatalogo {
     }
   }
 
-  // Pide elegir una categoría de la lista. Devuelve null si elige 0 (volver).
+  // Pide elegir una categora de la list devuelve null si elige 0 
   private Categoria elegirCategoria() {
     Categoria[] categorias = Categoria.values();
     mostrarCategorias(categorias);
@@ -264,7 +262,7 @@ public class MenuCatalogo {
     return categorias[eleccion - 1];
   }
 
-  // Muestra de a ITEMS_POR_PAGINA para que no se llene la pantalla con cientos de líneas
+  //mostrar un numero determino de items, 
   private void mostrarPaginado(List<ElementoCatalogo> lista) {
     for (int i = 0; i < lista.size(); i++) {
       System.out.println(lista.get(i));

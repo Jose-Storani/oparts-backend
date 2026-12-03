@@ -10,8 +10,7 @@ import com.oparts.model.Kundum;
 import com.oparts.model.KundumItem;
 import com.oparts.model.OPart;
 
-// Arma el texto de la "ficha" de un item. Cómo se MUESTRA un item es asunto de la UI,
-// por eso vive acá y no en el modelo.
+
 public class DetalleItem {
 
   public String armar(ElementoCatalogo e) {
@@ -20,7 +19,7 @@ public class DetalleItem {
     linea(texto, "Categoría", e.getCategoria().name());
     linea(texto, "Nombre", e.getNombre());
 
-    // Cada "if" pregunta "¿este item es de un tipo que tiene este dato?"
+  
     if (e instanceof ItemConDescripcion d) {
       linea(texto, "Descripción", valor(d.getDescripcion()));
     }

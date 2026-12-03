@@ -16,15 +16,13 @@ public enum TipoKundum {
     return etiqueta;
   }
 
-  public static TipoKundum desde(String texto) {
-    if (texto == null || texto.isBlank()) {
-      throw new IllegalArgumentException("El tipo de Kundum no puede estar vacío");
-    }
+  public static TipoKundum desdeTexto(String texto) {
+    String limpio = Validaciones.textoNoVacio(texto, "El tipo de Kundum no puede estar vacio");
     try {
-      return TipoKundum.valueOf(texto.trim().toUpperCase());
+      return TipoKundum.valueOf(limpio.toUpperCase());
     } catch (IllegalArgumentException e) {
       throw new IllegalArgumentException(
-          "Tipo de Kundum inválido: \"" + texto.trim() + "\". Valores válidos: Bronce, Plata, Oro, Antigua");
+          "Tipo de Kundum invalido: \"" + limpio + "\". Valores validos: Bronce, Plata, Oro, Antigua");
     }
   }
 }
